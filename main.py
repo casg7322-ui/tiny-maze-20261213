@@ -3,8 +3,8 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict, deque
-for value in os.listdir('/input'):
-    for rows in re.split(r'\d+ \d+\n', open('/input/' + value).read())[1:]:
+for value in sorted(os.listdir('/input')):
+    for rows in re.findall(r'[.#SE][.#SE\n]+', open('/input/' + value).read()):
         d = rows.index('\n') + 1
         rows = rows + d * '#'
         start = rows.index("E")
@@ -13,7 +13,7 @@ for value in os.listdir('/input'):
         queue = deque([start])
         while queue:
             node = queue.popleft()
-            for nxt in node + d, node - d, node - 1, node + 1:
+            for nxt in node - d, node + d, node - 1, node + 1:
                 if rows[nxt] > '#' and dist[nxt] == -1:
                     dist[nxt] = dist[node] + 1
                     queue.append(nxt)
